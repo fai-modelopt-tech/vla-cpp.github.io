@@ -1,5 +1,5 @@
 /* Roofline of the runtime's latest benchmark round. Achieved throughput is the work in one predict()
-   divided by its p50 latency at the defaults (the explorer's numbers: vla-bench, September-October
+   divided by its p50 latency at the defaults (the explorer's numbers: vla-bench, December
    2026). The work is counted, not estimated: each model's ggml graphs were run on the CPU backend
    with a counter added to ggml, at the benchmark's views, input size and prompt length, and one
    predict() is the difference between a two-call and a one-call run. FLOPs are 2 x M x N x K per
@@ -22,16 +22,16 @@
   /* gflop and gb per predict(); p50 in ms per device, copied from explorer.js. π0 and π0.5 land on
      the same spot, so they share one label (short, nolab). */
   var MODELS = [
-    { id:'jepa',    name:'VLA-JEPA',    gflop:528.8,  gb:4.568,  p50:{ rtx3060:58.1,  agx:61.3 } },
-    { id:'adapter', name:'VLA-Adapter', gflop:660.3,  gb:2.506,  p50:{ rtx3060:74.8,  agx:79.7 } },
-    { id:'n15',     name:'GR00T N1.5',  short:'N1.5', gflop:863.2, gb:6.013, p50:{ rtx3060:86.9, agx:97.9 } },
-    { id:'n16',     name:'GR00T N1.6',  short:'N1.6', gflop:703.1, gb:9.462, p50:{ rtx3060:78.2, agx:102.2 } },
-    { id:'n17',     name:'GR00T N1.7',  short:'N1.7', gflop:621.9, gb:9.823, p50:{ rtx3060:83.0, agx:94.1 } },
-    { id:'smolvla', name:'SmolVLA',     gflop:650.1,  gb:2.912,  p50:{ rtx3060:125.3, agx:165.0 } },
-    { id:'pi0',     name:'π0',          short:'π0, π0.5', gflop:2821.2, gb:11.763, p50:{ rtx3060:228.6, agx:269.5 } },
-    { id:'pi05',    name:'π0.5',        gflop:2810.9, gb:11.636, p50:{ rtx3060:230.1, agx:267.2 }, nolab:true },
-    { id:'oft',     name:'OpenVLA-OFT', short:'OFT', gflop:4737.2, gb:14.807, p50:{ rtx3060:null, agx:297.7 }, hand:true },
-    { id:'evo1',    name:'Evo-1',       gflop:1492.8, gb:7.981,  p50:{ rtx3060:231.1, agx:298.8 } }
+    { id:'jepa',    name:'VLA-JEPA',    gflop:528.8,  gb:4.568,  p50:{ rtx3060:46.8, agx:55.8 } },
+    { id:'adapter', name:'VLA-Adapter', gflop:660.3,  gb:2.506,  p50:{ rtx3060:61.2, agx:77.3 } },
+    { id:'n15',     name:'GR00T N1.5',  short:'N1.5', gflop:863.2, gb:6.013, p50:{ rtx3060:73.5, agx:93.7 } },
+    { id:'n16',     name:'GR00T N1.6',  short:'N1.6', gflop:703.1, gb:9.462, p50:{ rtx3060:68.7, agx:99.0 } },
+    { id:'n17',     name:'GR00T N1.7',  short:'N1.7', gflop:621.9, gb:9.823, p50:{ rtx3060:68.7, agx:92.0 } },
+    { id:'smolvla', name:'SmolVLA',     gflop:650.1,  gb:2.912,  p50:{ rtx3060:108.5, agx:157.4 } },
+    { id:'pi0',     name:'π0',          short:'π0, π0.5', gflop:2821.2, gb:11.763, p50:{ rtx3060:196.2, agx:263.3 } },
+    { id:'pi05',    name:'π0.5',        gflop:2810.9, gb:11.636, p50:{ rtx3060:196.1, agx:261.8 }, nolab:true },
+    { id:'oft',     name:'OpenVLA-OFT', short:'OFT', gflop:4737.2, gb:14.807, p50:{ rtx3060:null, agx:295.0 }, hand:true },
+    { id:'evo1',    name:'Evo-1',       gflop:1492.8, gb:7.981,  p50:{ rtx3060:190.8, agx:290.0 } }
   ];
 
   var X0 = 10, X1 = 1000, Y0 = 1, Y1 = 40;

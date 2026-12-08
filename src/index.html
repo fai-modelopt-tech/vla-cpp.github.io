@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>vla.cpp: A Unified Inference Runtime for Vision-Language-Action Models</title>
-<meta name="description" content="vla.cpp, a unified C++ inference runtime that serves fourteen vision-language-action policies across CPU, CUDA, ROCm, Metal, SYCL, OpenVINO and Hexagon, down to an 8 GB Jetson Orin Nano.">
+<meta name="description" content="vla.cpp, a unified C++ inference runtime that serves fifteen vision-language-action policies across CPU, CUDA, ROCm, Metal, SYCL, OpenVINO and Hexagon, down to an 8 GB Jetson Orin Nano.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico?v=20261109" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -318,7 +318,7 @@ figure .tz-p img{max-width:none;border-radius:0;width:calc(505.47 / var(--w) * 1
    six log-spaced steps, darker is faster; white text on the two darkest. */
 .xp-matrix{padding:16px 18px 18px;background:var(--panel);border-bottom:1px solid var(--line);
   overflow-x:auto}
-.xp-mgrid{display:grid;grid-template-columns:minmax(148px,168px) repeat(14,minmax(42px,1fr));
+.xp-mgrid{display:grid;grid-template-columns:minmax(148px,168px) repeat(15,minmax(42px,1fr));
   gap:2px;min-width:720px}
 .xp-mc{position:sticky;left:0;z-index:1;background:var(--panel)}
 .xp-mh{font-family:var(--sans);font-size:9.5px;line-height:1.15;color:var(--muted);text-align:center;
@@ -489,7 +489,7 @@ footer p{margin:.4rem 0}
 <header>
   <h1><span class="eng">vla.cpp</span>: A Unified Inference Runtime for
   Vision&ndash;Language&ndash;Action Models</h1>
-  <p class="punch">Fourteen vision&ndash;language&ndash;action policies, one C++ runtime, seven
+  <p class="punch">Fifteen vision&ndash;language&ndash;action policies, one C++ runtime, seven
   backends &mdash; from a desktop GPU down to an 8&nbsp;GB Jetson, with no PyTorch at inference
   time.</p>
 
@@ -501,24 +501,24 @@ footer p{margin:.4rem 0}
   </nav>
 
   <p class="notice" role="note"><b>Updated since submission.</b> This page describes
-  <code>vla.cpp</code> as it is now, not as in the submitted paper: fourteen models instead of
+  <code>vla.cpp</code> as it is now, not as in the submitted paper: fifteen models instead of
   eleven, seven backends instead of five, newer LIBERO and latency measurements, a third robot,
   an SO-101 arm, and RoboCasa in simulation. Counts and
   numbers here, including in the teaser figure, can therefore differ from the paper&rsquo;s.
-  Last updated November 2026.</p>
+  Last updated December 2026.</p>
 </header>
 
 <!-- ============================== teaser ============================== -->
 <section id="teaser">
   <figure>
     <div class="tz-row">
-      <div class="tz-p" style="--x:0;--w:165"><img src="assets/teaser.svg" alt="(a) Shared runtime and model format: the vla.cpp C++ server with GGUF weights serves 14 VLA models (SmolVLA, Evo-1, π0, π0.5, Octo-Small, GR00T-N1.5, N1.6 and N1.7, VLA-JEPA, TurboVLA, VLA-Adapter, OpenVLA-OFT, BitVLA, ACT) through 7 backends (CUDA, ROCm, Metal, CPU, SYCL, OpenVINO, Hexagon) on RTX 30xx–50xx, Radeon RX 9060 XT and Arc A380 GPUs, Apple M4, Core Ultra iGPU and NPU, Snapdragon X CPU and NPU, Dragonwing IQ-10, Jetson AGX Orin, Orin NX and Orin Nano, and Intel and AMD desktop CPUs."></div>
+      <div class="tz-p" style="--x:0;--w:165"><img src="assets/teaser.svg" alt="(a) Shared runtime and model format: the vla.cpp C++ server with GGUF weights serves 15 VLA models (SmolVLA, Evo-1, π0, π0.5, Octo-Small, GR00T-N1.5, N1.6 and N1.7, VLA-JEPA, TurboVLA, VLA-Adapter, OpenVLA-OFT, BitVLA, MolmoAct2, Cosmos3 Policy) through 7 backends (CUDA, ROCm, Metal, CPU, SYCL, OpenVINO, Hexagon) on RTX 30xx–50xx, Radeon RX 9060 XT and Arc A380 GPUs, Apple M4, Core Ultra iGPU and NPU, Snapdragon X CPU and NPU, Dragonwing IQ-10, Jetson AGX Orin, Orin NX and Orin Nano, and Intel and AMD desktop CPUs."></div>
       <div class="tz-p" style="--x:165;--w:122.75"><img src="assets/teaser.svg" alt="(b) Task success vs. reference: vla.cpp LIBERO-Object success from the latest 200-episode run plotted against the reference rate. Eight of eleven models lie within 4 points of parity; SmolVLA (89.5% vs. 96%), GR00T-N1.6 (86.5% vs. 99%) and π0 (72% vs. 79%) fall below it. BitVLA and VLA-JEPA reach 100%."></div>
       <div class="tz-p" style="--x:287.75;--w:99.25"><img src="assets/teaser.svg" alt="(c) Ternary execution: BitVLA milliseconds per executed action, dp4a against the IMMA tensor-core kernel. RTX 3060: 172.8 vs. 37.9 ms (4.6×). AGX Orin: 406.6 vs. 101.1 ms (4.0×)."></div>
       <div class="tz-p" style="--x:387;--w:118.47"><img src="assets/teaser.svg" alt="(d) On the robot: UR10e task success with 95% intervals against round-trip latency. CUDA 75% at 111 ms (17.7 Hz), Metal 60% at 582 ms, CPU i9 60% at 2164 ms, CPU Ryzen 70% at 3653 ms (5.0 Hz): a 33× latency range."></div>
     </div>
     <figcaption><b><code>vla.cpp</code> across models and hardware.</b> (a) Shared runtime components
-      support fourteen VLA models on seven backends; backend coverage varies by model. (b)
+      support fifteen VLA models on seven backends; backend coverage varies by model. (b)
       LIBERO-Object success over 200 episodes per model, from the latest run on an RTX&nbsp;3090,
       against published rates or PyTorch reproductions (&pi;<sub>0</sub> and GR00T); the shaded band
       marks &plusmn;4 percentage points. All three models outside it replay a different number of
@@ -545,7 +545,7 @@ footer p{margin:.4rem 0}
   <h2>Abstract</h2>
   <p class="abstract">Deploying vision&ndash;language&ndash;action (VLA) models on robots requires
   adapting model-specific inference pipelines to heterogeneous processors and limited onboard
-  memory. We present <code>vla.cpp</code>, a unified C++ inference runtime for fourteen VLA models.
+  memory. We present <code>vla.cpp</code>, a unified C++ inference runtime for fifteen VLA models.
   The runtime shares model loading, tensor execution, and serving while retaining
   architecture-specific attention, conditioning, and action heads. Iterative policies reuse
   observation-dependent computation across solver steps; regression policies use a direct
@@ -572,7 +572,7 @@ footer p{margin:.4rem 0}
 <!-- ========================= model x backend explorer ========================= -->
 <section id="explorer">
   <h2>Try it: what runs where</h2>
-  <p class="lede" role="note">The numbers in the table below were last updated in November 2026
+  <p class="lede" role="note">The numbers in the table below were last updated in December 2026
   and may differ from those reported in the paper.</p>
 
   <div class="xp" id="xp-app">
